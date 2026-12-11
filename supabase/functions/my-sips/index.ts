@@ -1,11 +1,12 @@
 /**
  * my-sips — the owner's personal portfolio's read-only window into the owner's OWN sips.
  *
- * Modeled on showcase-sips, but scoped to exactly one account whose username
- * is fixed server-side (PORTFOLIO_USERNAME secret, default 'kjp'). The account
- * owner opted in to showing ALL of their sips (personal + global), so there is
- * no visibility filter. Photos that moderation hid or removed are still
- * withheld (the sip shows without its photo). No identity fields leave here.
+ * Reads rating_visits (one row per logged visit, including repeat visits to a
+ * drink already rated) joined to the parent rating for drink/venue/moderation.
+ * Scoped to exactly one account whose username is fixed server-side
+ * (PORTFOLIO_USERNAME secret, default 'kjp'). The owner opted in to showing ALL
+ * of their sips. Photos that moderation hid or removed are withheld (the sip
+ * shows without its photo). No identity fields leave here.
  *
  * Deploy with verify_jwt OFF — it is a public GET endpoint by design:
  *   supabase functions deploy my-sips --no-verify-jwt --project-ref calzhhohetkgoiqfdvjb
@@ -42,6 +43,13 @@ function requiredEnv(name: string): string {
   return value;
 }
 
+type Rating = {
+  custom_name: string | null;
+  moderation_status: string | null;
+  venue: { name: string } | null;
+  menu_item: { display_name: string } | null;
+};
+
 Deno.serve(async (req) => {
   const origin = req.headers.get('origin');
   const cors = corsHeaders(origin);
@@ -64,8 +72,8 @@ Deno.serve(async (req) => {
     if (!profile) return Response.json([], { headers: { ...cors, 'Cache-Control': 'public, max-age=60' } });
 
     const { data: rows, error } = await supabase
-      .from('user_drink_ratings')
-      .select('photo_url, custom_name, notes, created_at, moderation_status, venue:venues(name), menu_item:venue_menu_items(display_name)')
+      .from('rating_visits')
+      .select('photo_url, notes, created_at, rating:user_drink_ratings!inner(custom_name, moderation_status, venue:venues(name), menu_item:venue_menu_items(display_name))')
       .eq('user_id', profile.id)
       .order('created_at', { ascending: false })
       .limit(LIMIT);
@@ -73,16 +81,13 @@ Deno.serve(async (req) => {
 
     const sips = (rows ?? []) as unknown as Array<{
       photo_url: string | null;
-      custom_name: string | null;
       notes: string | null;
       created_at: string;
-      moderation_status: string | null;
-      venue: { name: string } | null;
-      menu_item: { display_name: string } | null;
+      rating: Rating;
     }>;
 
     const showPhoto = (s: (typeof sips)[number]) =>
-      !!s.photo_url && s.moderation_status !== 'auto_hidden' && s.moderation_status !== 'removed';
+      !!s.photo_url && s.rating.moderation_status !== 'auto_hidden' && s.rating.moderation_status !== 'removed';
     const paths = sips.filter(showPhoto).map((s) => s.photo_url as string);
 
     let byPath = new Map<string, string>();
@@ -95,8 +100,8 @@ Deno.serve(async (req) => {
     }
 
     const payload = sips.map((s) => ({
-      drink: s.custom_name ?? s.menu_item?.display_name ?? 'Sip',
-      venue: s.venue?.name ?? '',
+      drink: s.rating.custom_name ?? s.rating.menu_item?.display_name ?? 'Sip',
+      venue: s.rating.venue?.name ?? '',
       notes: s.notes,
       photo: showPhoto(s) ? byPath.get(s.photo_url as string) ?? null : null,
       created_at: s.created_at,
