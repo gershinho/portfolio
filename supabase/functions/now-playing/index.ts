@@ -14,11 +14,16 @@ const ALLOWED_ORIGINS = new Set([
   'http://localhost:8000',
   'http://127.0.0.1:8000',
   'https://portfolio-eosin-five-14.vercel.app',
+  'https://krishna-patel.vercel.app',
 ]);
 
+// Any deploy of this Vercel project (production alias or preview URL).
+const VERCEL_ORIGIN = /^https:\/\/portfolio-[a-z0-9-]+\.vercel\.app$/;
+
 function corsHeaders(origin: string | null): Record<string, string> {
+  const allowed = origin && (ALLOWED_ORIGINS.has(origin) || VERCEL_ORIGIN.test(origin));
   return {
-    'Access-Control-Allow-Origin': origin && ALLOWED_ORIGINS.has(origin) ? origin : 'http://localhost:8000',
+    'Access-Control-Allow-Origin': allowed ? origin : 'http://localhost:8000',
     'Access-Control-Allow-Methods': 'GET, OPTIONS',
     'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
     Vary: 'Origin',
