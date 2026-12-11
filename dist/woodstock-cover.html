@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI for Learning: Student Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --g-blue: #6FA4F8;
+            --g-red: #F07A6E;
+            --g-yellow: #FCCB45;
+            --g-green: #5BC17A;
+            --text-main: #E8EAED;
+            --text-muted: #9AA0A6;
+            --bg-page: #08090C;
+            --bg-slide: #111318;
+            --bg-card: #1A1D24;
+            --bg-card-2: #20242C;
+            --border: #2A2E37;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-page);
+            margin: 0;
+            padding: 40px 0;
+            font-family: 'Outfit', sans-serif;
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            background:
+                radial-gradient(ellipse at top left, rgba(111,164,248,0.08), transparent 55%),
+                radial-gradient(ellipse at bottom right, rgba(91,193,122,0.06), transparent 55%),
+                var(--bg-slide);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            padding: 60px 100px;
+        }
+
+        .slide-footer {
+            position: absolute;
+            bottom: 40px;
+            left: 100px;
+            right: 100px;
+            border-top: 1px solid var(--border);
+            padding-top: 20px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 16px;
+            letter-spacing: 0.5px;
+        }
+        .slide-footer strong { color: var(--text-main); }
+
+        h1 { font-size: 72px; font-weight: 700; margin: 0; line-height: 1.1; letter-spacing: -1.5px; color: #fff; }
+        .slide-title { font-size: 48px; font-weight: 600; margin: 0 0 40px; text-align: center; color: #fff; position: relative; z-index: 1; }
+        h3 { font-size: 28px; font-weight: 600; margin: 0 0 15px 0; color: #fff; }
+        p { font-size: 22px; line-height: 1.5; color: var(--text-muted); margin: 0; }
+        strong { color: var(--text-main); }
+
+        .blue { color: var(--g-blue); }
+        .red { color: var(--g-red); }
+        .yellow { color: var(--g-yellow); }
+        .green { color: var(--g-green); }
+
+        .content-area {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Title slide */
+        .title-layout {
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 70px;
+            align-items: center;
+            padding-bottom: 50px;
+        }
+        .toc-box {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 36px;
+        }
+        .toc-item {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            font-size: 22px;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+        .toc-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #111318;
+            font-weight: 700;
+            font-size: 19px;
+            flex-shrink: 0;
+        }
+
+        .hero-photo {
+            width: 360px;
+            height: 360px;
+            border-radius: 50%;
+            padding: 6px;
+            background: conic-gradient(var(--g-blue), var(--g-red), var(--g-yellow), var(--g-green), var(--g-blue));
+            box-shadow: 0 0 60px rgba(111,164,248,0.25);
+        }
+        .hero-photo img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center 16%;
+            border: 6px solid var(--bg-slide);
+            display: block;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .img-card {
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.45);
+            border: 1px solid var(--border);
+            height: 400px;
+        }
+        .img-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 30%;
+            display: block;
+        }
+
+        .speaker-content { padding-bottom: 60px; }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+        }
+        .icon-tile {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .tint-blue { background: rgba(111,164,248,0.14); color: var(--g-blue); }
+        .tint-red { background: rgba(240,122,110,0.14); color: var(--g-red); }
+        .tint-yellow { background: rgba(252,203,69,0.14); color: var(--g-yellow); }
+        .tint-green { background: rgba(91,193,122,0.14); color: var(--g-green); }
+
+        .tool-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 24px 28px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            min-width: 260px;
+        }
+
+        .pill {
+            background: var(--bg-card-2);
+            padding: 12px 24px;
+            border-radius: 40px;
+            border: 1px solid var(--border);
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+        .deco-dot { position: absolute; border-radius: 50%; z-index: 0; opacity: 0.12; filter: blur(40px); }
+    html,body{margin:0;padding:0;display:block;background:white;overflow:hidden}.slide-container{margin:0;box-shadow:none;border:1px solid #ddd;border-radius:0}.slide-container[hidden]{display:none!important}nav{height:34px;display:flex;align-items:center;justify-content:space-between;font:13px Georgia,serif;color:#444}button{background:white;color:inherit;border:0;padding:6px;cursor:pointer;font:inherit}button:disabled{opacity:.35}</style>
+<style>html,body{width:100%;height:100%;overflow:hidden}</style></head>
+<body>
+
+<!-- Slide 1: Title & Table of Contents -->
+<div class="slide-container" id="slide1">
+    <div class="deco-dot" style="top: -5%; right: 5%; width: 320px; height: 320px; background: var(--g-blue);"></div>
+    <div class="deco-dot" style="bottom: 0; left: 0; width: 260px; height: 260px; background: var(--g-yellow);"></div>
+
+    <div class="content-area">
+        <div class="title-layout">
+            <div>
+                <h1 style="font-size: 64px;">AI for Learning:<br><span class="blue">G</span><span class="red">o</span><span class="yellow">o</span><span class="blue">g</span><span class="green">l</span><span class="red">e</span> NotebookLM</h1>
+                <p style="font-size: 28px; font-weight: 300; margin-top: 14px;">A student guide to responsible AI use</p>
+
+                <div class="toc-box">
+                    <div class="toc-item">
+                        <div class="toc-number" style="background: var(--g-blue);">1</div>
+                        <span>Who am I?</span>
+                    </div>
+                    <div class="toc-item">
+                        <div class="toc-number" style="background: var(--g-red);">2</div>
+                        <span>What is AI?</span>
+                    </div>
+                    <div class="toc-item">
+                        <div class="toc-number" style="background: var(--g-yellow);">3</div>
+                        <span>NotebookLM — podcasts &amp; quizzes</span>
+                    </div>
+                    <div class="toc-item">
+                        <div class="toc-number" style="background: var(--g-green);">4</div>
+                        <span>Follow along demo</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-photo">
+                <img src="static/woodstock-cover.jpg" alt="Krishna Patel">
+            </div>
+        </div>
+    </div>
+    <div class="slide-footer">Woodstock High School • Presented by <strong>Krishna Patel</strong></div>
+</div>
+
+<!-- Slide 2: Speaker Intro -->
+
+
+<!-- Slide 3: What is AI? -->
+
+
+<!-- Slide 4: NotebookLM -->
+
+
+<!-- Slide 5: Live Demo -->
+
+
+<!-- Slide 6: Q&A -->
+
+
+
+<script>function fit(){document.querySelector('.slide-container').style.zoom=document.documentElement.clientWidth/1280}fit();window.addEventListener('resize',fit);</script></body>
+</html>
