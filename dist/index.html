@@ -27,7 +27,7 @@ function entryLink(section, title, index) {
   const href = section.id === 'projects' ? `#projects/${title.toLowerCase().replace(/ /g, '-')}` : `#${section.id}/${index}`;
   return `<a href="${href}">${title}</a>`;
 }
-const sections=[{id:'projects',title:'Projects',items:[...Object.keys(projectLinks),'Others']},{id:'experience',title:'Experience',items:['Software Engineer Intern United Nations','Archer Career']},{id:'talks',title:'Talks',items:['AI for Learning','Passion and Mentorship']},{id:'coffee',title:'Coffee',items:[]},{id:'recognition',title:'Recognition',items:[]}];
+const sections=[{id:'projects',title:'Projects',items:[...Object.keys(projectLinks),'Others']},{id:'experience',title:'Experience',items:['United Nations','Archer Career']},{id:'talks',title:'Talks',items:['AI for Learning','Passion and Mentorship']},{id:'coffee',title:'Coffee',items:[]},{id:'recognition',title:'Recognition',items:[]}];
 const main=document.querySelector('#main'),bio=document.querySelector('#bio'),nav=document.querySelector('#sideNav');
 const projectDescriptions = {
   'Good Sip': 'A coffee journal for logging drinks and sharing favorites with friends.',
@@ -76,7 +76,7 @@ const archerPage = `
 const internshipPage = `
 <article class="fao-entry">
   <a href="#experience">Experience</a>
-  <h1>Software Engineer Intern United Nations</h1>
+  <h1>United Nations</h1>
   <p class="org">Food and Agriculture Organization of the United Nations (FAO)</p>
   <p>I was a full-stack engineer and team lead on Team Chi, where I helped build the ATIO Knowledge Base mobile app so people can find agricultural technologies that address a specific challenge, from irrigation to crop production.</p>
   <div class="forum-pair">
