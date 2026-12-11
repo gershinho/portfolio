@@ -136,11 +136,17 @@
         .hero-photo img {
             width: 100%;
             height: 100%;
-            border-radius: 50%;
             object-fit: cover;
-            object-position: center 16%;
-            border: 6px solid var(--bg-slide);
+            object-position: center 40%;
             display: block;
+        }
+        .hero-crop {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 6px solid var(--bg-slide);
+            background: var(--bg-slide);
         }
 
         .two-column {
@@ -239,7 +245,7 @@
                 </div>
             </div>
             <div class="hero-photo">
-                <img src="static/woodstock-cover.jpg" alt="Krishna Patel">
+                <div class="hero-crop"><img src="static/woodstock-cover.jpg" alt="Krishna Patel"></div>
             </div>
         </div>
     </div>

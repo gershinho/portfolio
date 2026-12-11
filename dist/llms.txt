@@ -1,0 +1,49 @@
+# Krishna Patel
+
+> Personal site of Krishna Patel: a computer science student at UC Berkeley and an engineer on the side. Builds apps, teaches, and loves coffee, music, and exploring new cultures. Contact: kpatel6607@gmail.com
+
+The site is a single page (index.html) with hash routes: #projects, #experience, #talks, #coffee, #recognition.
+
+## About
+
+- Student at UC Berkeley studying computer science; engineer on the side.
+- Likes teaching, helping people, exploring new cultures, building apps, and drinking coffee.
+- Music: Dutch pop, French pop, Caribbean reggae, British rap, reggaeton.
+- Goals: work in tech, start a clothing brand, learn to surf, and run a coffee shop by the waves of Curaçao.
+
+## Projects
+
+- [Good Sip](https://www.goodsip.app): A coffee journal for logging drinks and sharing favorites with friends.
+- [Nook](https://nook-site-five.vercel.app): Scan a barcode or receipt to check purchases against FDA and USDA recalls.
+- [Cortado](https://cortado.services): Coffee shop management software for tracking inventory, supplier orders, drink margins, and shifts.
+
+### Other projects (code on GitHub)
+
+- [Teach.ai](https://github.com/gershinho/Claude-Conversation-Hackathon-2026): An AI lesson-planning coach for teachers, built at a Claude hackathon. Teachers share what they're working on or upload a sample plan, and it gives feedback to make the lesson stronger.
+- [Navigo](https://github.com/gershinho/Navigo): An airport navigation app for travelers who speak English as a second language, with step-by-step indoor directions in multiple languages by voice and text. Presented at the ISTC Research Showcase at Google.
+- [Vendi](https://github.com/gershinho/Vendi): A web app for finding local food trucks. Owners register their truck through a simple form, and customers browse every truck's location on an interactive map.
+- [Kumon Check-in/out](https://github.com/gershinho/kumon_checkinout): A check-in and checkout system I built for my Kumon center. Students sign in at a kiosk, parents get a text at checkout, and instructors get a daily attendance PDF.
+
+## Experience
+
+- Software Engineer Intern, Food and Agriculture Organization of the United Nations (FAO): Full-stack engineer and team lead on Team Chi; helped build the ATIO Knowledge Base mobile app so people can find agricultural technologies that address a specific challenge, from irrigation to crop production. Demoed at the World Food Forum in Rome. Code: https://github.com/gershinho/ATIO-KB-MOBILE
+- AI Systems & Data Associate Intern, Archer Career (March–July 2026): Shipped Archer's AI Career Coach, used by 500+ PhD and undergraduate students. Two-stage retrieval over 40+ coaching topics and 3,400+ classified chunks (Voyage embeddings, pgvector), plus automated ingestion. Code: https://github.com/gershinho/career-coach-backend
+
+## Talks
+
+- AI for Learning (Woodstock High School, Woodstock, Illinois): Showed 200+ students how to study from their own notes with Google NotebookLM.
+- Passion and Mentorship (ISTC Research Showcase, Illinois Science & Technology Coalition): With Eshaan Virani, shared the journey of building Navigo, from first idea to winning a global competition.
+
+## Recognition
+
+- [Service Above Self Scholarship](https://rotaryclubofwoodstock.com/stories/2026-service-above-self-scholarship-winner): 2026, Rotary Club of Woodstock
+- [Won United Nations app design competition](https://www.woodstockschools.org/view-all-news/post-details/~board/district-home-news-posts/post/whs-students-win-united-nations-app-design-competition): Feb 2026, Woodstock School District 200
+- [Athlete of the Week, Soccer](https://www.thewoodstockindependent.com/2025/11/11-5-25-athlete-of-the-week-krishna-patel-soccer/): Nov 2025, The Woodstock Independent
+- [Picked for Google Showcase](https://www.thewoodstockindependent.com/2025/04/whs-students-picked-for-google-showcase/): Apr 2025, The Woodstock Independent
+
+## Links
+
+- [LinkedIn](https://www.linkedin.com/in/krishna-patel-325bb8258/)
+- [GitHub](https://github.com/gershinho)
+- [Spotify](https://open.spotify.com/user/zh6yigk3zphm8c7j7gv2ml2wg)
+- Email: kpatel6607@gmail.com
